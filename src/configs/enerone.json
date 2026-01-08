@@ -1,0 +1,1534 @@
+{
+    "timeMaxIntervalInSeconds": 6,
+    "modelMeta": {
+        "batteryModel": "EnerOne",
+        "vendor": "CATL",
+        "bmsType": "RackBased",
+        "version": "2026-01-07"
+    },
+    "registerFormat": {
+        "radix": "hex",
+        "hexCase": "upper"
+    },
+    "sbmuLayout": {
+        "base": "0x400",
+        "blockSize": "0x400",
+        "maxSbmuCount": 16
+    },
+    "identity": {
+        "site": {
+            "enabled": false,
+            "source": "folderName",
+            "pattern": ""
+        },
+        "device": {
+            "enabled": true,
+            "source": "fileName",
+            "pattern": ""
+        }
+    },
+    "featurePlan": {
+        "mbmu": {
+            "20": [
+                "mean",
+                "min",
+                "max",
+                "last"
+            ],
+            "21": [
+                "mean",
+                "min",
+                "max",
+                "last"
+            ],
+            "22": [
+                "last"
+            ],
+            "23": [
+                "last"
+            ],
+            "24": [
+                "max",
+                "last"
+            ],
+            "25": [
+                "min",
+                "last"
+            ],
+            "26": [
+                "mean",
+                "last"
+            ],
+            "27": [
+                "max",
+                "last"
+            ],
+            "28": [
+                "min",
+                "last"
+            ],
+            "29": [
+                "mean",
+                "last"
+            ],
+            "2A": [
+                "last"
+            ],
+            "2B": [
+                "last"
+            ],
+            "300": [
+                "last"
+            ],
+            "304": [
+                "last"
+            ],
+            "307": [
+                "last"
+            ],
+            "308": [
+                "last"
+            ],
+            "380": [
+                "last"
+            ]
+        },
+        "sbmu": {
+            "420": [
+                "mean",
+                "min",
+                "max",
+                "last"
+            ],
+            "422": [
+                "mean",
+                "min",
+                "max",
+                "last"
+            ],
+            "423": [
+                "last"
+            ],
+            "424": [
+                "last"
+            ],
+            "425": [
+                "max",
+                "last"
+            ],
+            "426": [
+                "min",
+                "last"
+            ],
+            "427": [
+                "mean",
+                "last"
+            ],
+            "428": [
+                "max",
+                "last"
+            ],
+            "429": [
+                "min",
+                "last"
+            ],
+            "42A": [
+                "mean",
+                "last"
+            ],
+            "42B": [
+                "last"
+            ],
+            "42C": [
+                "last"
+            ],
+            "437": [
+                "mean",
+                "last"
+            ],
+            "44B": [
+                "mean",
+                "max",
+                "last"
+            ],
+            "44C": [
+                "mean",
+                "max",
+                "last"
+            ],
+            "44D": [
+                "mean",
+                "max",
+                "last"
+            ],
+            "454": [
+                "last",
+                "delta"
+            ],
+            "456": [
+                "last",
+                "delta"
+            ]
+        }
+    },
+    "MBMU": {
+        "DATE": {
+            "required": false,
+            "targetColumn": "Date timestamp",
+            "sourceAliases": [
+                "DATE",
+                "TIMESTAMP"
+            ]
+        },
+        "MBUSCOMM": {
+            "targetColumn": "Modbus communication state"
+        },
+        "0": {
+            "required": false,
+            "targetColumn": "System warning (with degrees)",
+            "alarmBitLength": 2,
+            "alarmMap": {
+                "0": {
+                    "0": {
+                        "key": "MBMU_CELL_OV",
+                        "severity": "normal",
+                        "group": "voltage",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "MBMU_CELL_OV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "MBMU_CELL_OV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "MBMU_CELL_OV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 3
+                    }
+                },
+                "2": {
+                    "0": {
+                        "key": "MBMU_CELL_UV",
+                        "severity": "normal",
+                        "group": "voltage",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "MBMU_CELL_UV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "MBMU_CELL_UV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "MBMU_CELL_UV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 3
+                    }
+                },
+                "4": {
+                    "0": {
+                        "key": "MBMU_CELL_OT",
+                        "severity": "normal",
+                        "group": "temperature",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "MBMU_CELL_OT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "MBMU_CELL_OT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "MBMU_CELL_OT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 3
+                    }
+                },
+                "6": {
+                    "0": {
+                        "key": "MBMU_CELL_UT",
+                        "severity": "normal",
+                        "group": "temperature",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "MBMU_CELL_UT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "MBMU_CELL_UT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "MBMU_CELL_UT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 3
+                    }
+                },
+                "8": {
+                    "0": {
+                        "key": "MBMU_SOC_LOW",
+                        "severity": "normal",
+                        "group": "soc",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "MBMU_SOC_LOW",
+                        "severity": "warning",
+                        "group": "soc",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "MBMU_SOC_LOW",
+                        "severity": "warning",
+                        "group": "soc",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "MBMU_SOC_LOW",
+                        "severity": "warning",
+                        "group": "soc",
+                        "level": 3
+                    }
+                },
+                "10": {
+                    "0": {
+                        "key": "MBMU_ISO_RES",
+                        "severity": "normal",
+                        "group": "insulation",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "MBMU_ISO_RES",
+                        "severity": "warning",
+                        "group": "insulation",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "MBMU_ISO_RES",
+                        "severity": "warning",
+                        "group": "insulation",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "MBMU_ISO_RES",
+                        "severity": "warning",
+                        "group": "insulation",
+                        "level": 3
+                    }
+                }
+            }
+        },
+        "1": {
+            "required": true,
+            "targetColumn": "System warning (without degrees) 1",
+            "alarmBitLength": 1,
+            "alarmMap": {
+                "0": {
+                    "0": {
+                        "key": "MBMU_OC_LIMIT",
+                        "severity": "normal",
+                        "group": "current"
+                    },
+                    "1": {
+                        "key": "MBMU_OC_LIMIT",
+                        "severity": "warning",
+                        "group": "current"
+                    }
+                },
+                "1": {
+                    "0": {
+                        "key": "MBMU_CELL_V_DIFF",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "MBMU_CELL_V_DIFF",
+                        "severity": "warning",
+                        "group": "voltage"
+                    }
+                },
+                "2": {
+                    "0": {
+                        "key": "MBMU_TEMP_DIFF_BANK",
+                        "severity": "normal",
+                        "group": "temperature"
+                    },
+                    "1": {
+                        "key": "MBMU_TEMP_DIFF_BANK",
+                        "severity": "warning",
+                        "group": "temperature"
+                    }
+                },
+                "3": {
+                    "0": {
+                        "key": "MBMU_SYS_OV",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "MBMU_SYS_OV",
+                        "severity": "warning",
+                        "group": "voltage"
+                    }
+                },
+                "4": {
+                    "0": {
+                        "key": "MBMU_SYS_UV",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "MBMU_SYS_UV",
+                        "severity": "warning",
+                        "group": "voltage"
+                    }
+                },
+                "5": {
+                    "0": {
+                        "key": "MBMU_INNER_COMM",
+                        "severity": "normal",
+                        "group": "comm"
+                    },
+                    "1": {
+                        "key": "MBMU_INNER_COMM",
+                        "severity": "warning",
+                        "group": "comm"
+                    }
+                },
+                "6": {
+                    "0": {
+                        "key": "MBMU_CELL_EXTREME_TEMP",
+                        "severity": "normal",
+                        "group": "temperature"
+                    },
+                    "1": {
+                        "key": "MBMU_CELL_EXTREME_TEMP",
+                        "severity": "warning",
+                        "group": "temperature"
+                    }
+                },
+                "7": {
+                    "0": {
+                        "key": "MBMU_CELL_EXTREME_V",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "MBMU_CELL_EXTREME_V",
+                        "severity": "warning",
+                        "group": "voltage"
+                    }
+                },
+                "8": {
+                    "0": {
+                        "key": "MBMU_EMS_HEARTBEAT",
+                        "severity": "normal",
+                        "group": "ems"
+                    },
+                    "1": {
+                        "key": "MBMU_EMS_HEARTBEAT",
+                        "severity": "fault",
+                        "group": "ems"
+                    }
+                }
+            }
+        },
+        "2": {
+            "targetColumn": "System warning (without degrees) 2",
+            "alarmBitLength": 1,
+            "alarmMap": {}
+        },
+        "3": {
+            "targetColumn": "System warning (without degrees) 3",
+            "alarmBitLength": 1,
+            "alarmMap": {}
+        },
+        "10": {
+            "required": true,
+            "targetColumn": "System status (0-5)",
+            "status": {
+                "0": "Initialize",
+                "1": "Normal",
+                "2": "Full charge",
+                "3": "Full discharge",
+                "4": "Warning status",
+                "5": "Fault status"
+            }
+        },
+        "20": {
+            "required": false,
+            "targetColumn": "Battery system level voltage(outer-side)",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "21": {
+            "required": false,
+            "targetColumn": "Battery system current Charge/discharge current",
+            "offset": -20000,
+            "conversionFactor": 1
+        },
+        "22": {
+            "required": true,
+            "targetColumn": "Battery system current SOC data",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "23": {
+            "required": true,
+            "targetColumn": "Battery system current SOH data",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "24": {
+            "required": true,
+            "targetColumn": "Battery system current maximum cell voltage",
+            "offset": 0,
+            "conversionFactor": 0.001
+        },
+        "25": {
+            "required": true,
+            "targetColumn": "Battery system current minimum cell voltage",
+            "offset": 0,
+            "conversionFactor": 0.001
+        },
+        "26": {
+            "targetColumn": "Battery system current average cell voltage",
+            "offset": 0,
+            "conversionFactor": 0.001
+        },
+        "27": {
+            "required": true,
+            "targetColumn": "Battery system current maximum cell temperature",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "28": {
+            "required": true,
+            "targetColumn": "Battery system current minimum cell temperature",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "29": {
+            "targetColumn": "Battery system current average cell temperature",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "2A": {
+            "required": true,
+            "targetColumn": "Battery system current allowed maximum charge current",
+            "offset": -20000,
+            "conversionFactor": 1
+        },
+        "2B": {
+            "required": true,
+            "targetColumn": "Battery system current allowed maximum discharge current",
+            "offset": -20000,
+            "conversionFactor": 1
+        },
+        "300": {
+            "required": true,
+            "targetColumn": "BMS heartbeats 0-255, updated every 1s",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "301": {
+            "required": false,
+            "targetColumn": "BMS_power_on (0-3)",
+            "status": {
+                "0": "Power off ready",
+                "1": "Power on ready",
+                "2": "Power on fault",
+                "3": "Power off fault"
+            }
+        },
+        "302": {
+            "required": false,
+            "targetColumn": "BMS_status (0-5)",
+            "status": {
+                "0": "Initial status",
+                "1": "Normal status",
+                "2": "Full charge status",
+                "3": "Full discharge status",
+                "4": "Warning status",
+                "5": "Fault status"
+            }
+        },
+        "304": {
+            "required": true,
+            "targetColumn": "Number of HV connected subsystems",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "307": {
+            "required": false,
+            "targetColumn": "System remain charge energy",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "308": {
+            "required": false,
+            "targetColumn": "System remain discharge energy",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "380": {
+            "required": false,
+            "targetColumn": "EMS heartbeat",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "381": {
+            "required": false,
+            "targetColumn": "EMS cmd (0-3)",
+            "status": {
+                "0": "Initial",
+                "1": "Stay status",
+                "2": "Power on cmd",
+                "3": "Power off cmd"
+            }
+        },
+        "382": {
+            "required": false,
+            "targetColumn": "EMS status (reserved)",
+            "status": {
+                "0": "Normal",
+                "1": "Aux power lose"
+            }
+        },
+        "384": {
+            "targetColumn": "EMS RTC year",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "385": {
+            "targetColumn": "EMS RTC month",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "386": {
+            "targetColumn": "EMS RTC day",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "387": {
+            "targetColumn": "EMS RTC hour",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "388": {
+            "targetColumn": "EMS RTC minute",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "389": {
+            "targetColumn": "EMS RTC second",
+            "offset": 0,
+            "conversionFactor": 1
+        }
+    },
+    "SBMU": {
+        "400": {
+            "required": true,
+            "targetColumn": "Warnings with degrees (bitwise) SBMU",
+            "alarmBitLength": 2,
+            "alarmMap": {
+                "0": {
+                    "0": {
+                        "key": "SBMU_CELL_OV",
+                        "severity": "normal",
+                        "group": "voltage",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_OV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "SBMU_CELL_OV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "SBMU_CELL_OV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 3
+                    }
+                },
+                "2": {
+                    "0": {
+                        "key": "SBMU_CELL_UV",
+                        "severity": "normal",
+                        "group": "voltage",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_UV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "SBMU_CELL_UV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "SBMU_CELL_UV",
+                        "severity": "warning",
+                        "group": "voltage",
+                        "level": 3
+                    }
+                },
+                "4": {
+                    "0": {
+                        "key": "SBMU_CELL_OT",
+                        "severity": "normal",
+                        "group": "temperature",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_OT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "SBMU_CELL_OT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "SBMU_CELL_OT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 3
+                    }
+                },
+                "6": {
+                    "0": {
+                        "key": "SBMU_CELL_UT",
+                        "severity": "normal",
+                        "group": "temperature",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_UT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "SBMU_CELL_UT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "SBMU_CELL_UT",
+                        "severity": "warning",
+                        "group": "temperature",
+                        "level": 3
+                    }
+                },
+                "8": {
+                    "0": {
+                        "key": "SBMU_SOC_LOW",
+                        "severity": "normal",
+                        "group": "soc",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "SBMU_SOC_LOW",
+                        "severity": "warning",
+                        "group": "soc",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "SBMU_SOC_LOW",
+                        "severity": "warning",
+                        "group": "soc",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "SBMU_SOC_LOW",
+                        "severity": "warning",
+                        "group": "soc",
+                        "level": 3
+                    }
+                },
+                "10": {
+                    "0": {
+                        "key": "SBMU_TMS_FAULT_LEVEL",
+                        "severity": "normal",
+                        "group": "tms",
+                        "level": 0
+                    },
+                    "1": {
+                        "key": "SBMU_TMS_FAULT_LEVEL",
+                        "severity": "fault",
+                        "group": "tms",
+                        "level": 1
+                    },
+                    "2": {
+                        "key": "SBMU_TMS_FAULT_LEVEL",
+                        "severity": "fault",
+                        "group": "tms",
+                        "level": 2
+                    },
+                    "3": {
+                        "key": "SBMU_TMS_FAULT_LEVEL",
+                        "severity": "fault",
+                        "group": "tms",
+                        "level": 3
+                    }
+                }
+            }
+        },
+        "401": {
+            "required": true,
+            "targetColumn": "Warnings without degrees 1 (bitwise) SBMU",
+            "alarmBitLength": 1,
+            "alarmMap": {
+                "0": {
+                    "0": {
+                        "key": "SBMU_CHG_OC",
+                        "severity": "normal",
+                        "group": "current"
+                    },
+                    "1": {
+                        "key": "SBMU_CHG_OC",
+                        "severity": "warning",
+                        "group": "current"
+                    }
+                },
+                "1": {
+                    "0": {
+                        "key": "SBMU_DCHG_OC",
+                        "severity": "normal",
+                        "group": "current"
+                    },
+                    "1": {
+                        "key": "SBMU_DCHG_OC",
+                        "severity": "warning",
+                        "group": "current"
+                    }
+                },
+                "2": {
+                    "0": {
+                        "key": "SBMU_CELL_V_DIFF",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_V_DIFF",
+                        "severity": "warning",
+                        "group": "voltage"
+                    }
+                },
+                "3": {
+                    "0": {
+                        "key": "SBMU_TEMP_DIFF",
+                        "severity": "normal",
+                        "group": "temperature"
+                    },
+                    "1": {
+                        "key": "SBMU_TEMP_DIFF",
+                        "severity": "warning",
+                        "group": "temperature"
+                    }
+                },
+                "4": {
+                    "0": {
+                        "key": "SBMU_CELL_EXTREME_TEMP",
+                        "severity": "normal",
+                        "group": "temperature"
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_EXTREME_TEMP",
+                        "severity": "fault",
+                        "group": "temperature"
+                    }
+                },
+                "5": {
+                    "0": {
+                        "key": "SBMU_CELL_EXTREME_V",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_EXTREME_V",
+                        "severity": "fault",
+                        "group": "voltage"
+                    }
+                },
+                "6": {
+                    "0": {
+                        "key": "SBMU_RACK_TOTAL_V",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "SBMU_RACK_TOTAL_V",
+                        "severity": "warning",
+                        "group": "voltage"
+                    }
+                },
+                "7": {
+                    "0": {
+                        "key": "SBMU_MAIN_POS_RELAY_CLOSE_FAIL",
+                        "severity": "normal",
+                        "group": "relay"
+                    },
+                    "1": {
+                        "key": "SBMU_MAIN_POS_RELAY_CLOSE_FAIL",
+                        "severity": "fault",
+                        "group": "relay"
+                    }
+                },
+                "8": {
+                    "0": {
+                        "key": "SBMU_MAIN_NEG_RELAY_CLOSE_FAIL",
+                        "severity": "normal",
+                        "group": "relay"
+                    },
+                    "1": {
+                        "key": "SBMU_MAIN_NEG_RELAY_CLOSE_FAIL",
+                        "severity": "fault",
+                        "group": "relay"
+                    }
+                },
+                "9": {
+                    "0": {
+                        "key": "SBMU_MAIN_POS_RELAY_STUCK",
+                        "severity": "normal",
+                        "group": "relay"
+                    },
+                    "1": {
+                        "key": "SBMU_MAIN_POS_RELAY_STUCK",
+                        "severity": "fault",
+                        "group": "relay"
+                    }
+                },
+                "10": {
+                    "0": {
+                        "key": "SBMU_MAIN_NEG_RELAY_STUCK",
+                        "severity": "normal",
+                        "group": "relay"
+                    },
+                    "1": {
+                        "key": "SBMU_MAIN_NEG_RELAY_STUCK",
+                        "severity": "fault",
+                        "group": "relay"
+                    }
+                },
+                "11": {
+                    "0": {
+                        "key": "SBMU_AUX_POWER",
+                        "severity": "normal",
+                        "group": "aux"
+                    },
+                    "1": {
+                        "key": "SBMU_AUX_POWER",
+                        "severity": "fault",
+                        "group": "aux"
+                    }
+                },
+                "12": {
+                    "0": {
+                        "key": "SBMU_BALANCE",
+                        "severity": "normal",
+                        "group": "balance"
+                    },
+                    "1": {
+                        "key": "SBMU_BALANCE",
+                        "severity": "warning",
+                        "group": "balance"
+                    }
+                },
+                "13": {
+                    "0": {
+                        "key": "SBMU_MCU_SELF_CHECK",
+                        "severity": "normal",
+                        "group": "bms"
+                    },
+                    "1": {
+                        "key": "SBMU_MCU_SELF_CHECK",
+                        "severity": "fault",
+                        "group": "bms"
+                    }
+                },
+                "15": {
+                    "0": {
+                        "key": "SBMU_INNER_COMM_CCAN",
+                        "severity": "normal",
+                        "group": "comm"
+                    },
+                    "1": {
+                        "key": "SBMU_INNER_COMM_CCAN",
+                        "severity": "fault",
+                        "group": "comm"
+                    }
+                }
+            }
+        },
+        "402": {
+            "required": true,
+            "targetColumn": "Warnings without degrees 2 (bitwise) SBMU",
+            "alarmBitLength": 1,
+            "alarmMap": {
+                "0": {
+                    "0": {
+                        "key": "SBMU_INNER_COMM_SCAN",
+                        "severity": "normal",
+                        "group": "comm"
+                    },
+                    "1": {
+                        "key": "SBMU_INNER_COMM_SCAN",
+                        "severity": "fault",
+                        "group": "comm"
+                    }
+                },
+                "2": {
+                    "0": {
+                        "key": "SBMU_CURRENT_SENSOR_ABN",
+                        "severity": "normal",
+                        "group": "sensor"
+                    },
+                    "1": {
+                        "key": "SBMU_CURRENT_SENSOR_ABN",
+                        "severity": "fault",
+                        "group": "sensor"
+                    }
+                },
+                "3": {
+                    "0": {
+                        "key": "SBMU_CELL_V_SAMPLING_ABN",
+                        "severity": "normal",
+                        "group": "sensor"
+                    },
+                    "1": {
+                        "key": "SBMU_CELL_V_SAMPLING_ABN",
+                        "severity": "fault",
+                        "group": "sensor"
+                    }
+                },
+                "4": {
+                    "0": {
+                        "key": "SBMU_MODULE_T_SAMPLING_ABN",
+                        "severity": "normal",
+                        "group": "sensor"
+                    },
+                    "1": {
+                        "key": "SBMU_MODULE_T_SAMPLING_ABN",
+                        "severity": "fault",
+                        "group": "sensor"
+                    }
+                },
+                "5": {
+                    "0": {
+                        "key": "SBMU_HV_CIRCUIT_OPEN",
+                        "severity": "normal",
+                        "group": "hv"
+                    },
+                    "1": {
+                        "key": "SBMU_HV_CIRCUIT_OPEN",
+                        "severity": "fault",
+                        "group": "hv"
+                    }
+                },
+                "6": {
+                    "0": {
+                        "key": "SBMU_MSD",
+                        "severity": "normal",
+                        "group": "hv"
+                    },
+                    "1": {
+                        "key": "SBMU_MSD",
+                        "severity": "fault",
+                        "group": "hv"
+                    }
+                },
+                "7": {
+                    "0": {
+                        "key": "SBMU_RACK_ISO_SWITCH",
+                        "severity": "normal",
+                        "group": "hv"
+                    },
+                    "1": {
+                        "key": "SBMU_RACK_ISO_SWITCH",
+                        "severity": "fault",
+                        "group": "hv"
+                    }
+                },
+                "8": {
+                    "0": {
+                        "key": "SBMU_RACK_FUSE",
+                        "severity": "normal",
+                        "group": "hv"
+                    },
+                    "1": {
+                        "key": "SBMU_RACK_FUSE",
+                        "severity": "fault",
+                        "group": "hv"
+                    }
+                },
+                "9": {
+                    "0": {
+                        "key": "SBMU_PRECHARGE_TIMEOUT",
+                        "severity": "normal",
+                        "group": "relay"
+                    },
+                    "1": {
+                        "key": "SBMU_PRECHARGE_TIMEOUT",
+                        "severity": "fault",
+                        "group": "relay"
+                    }
+                },
+                "10": {
+                    "0": {
+                        "key": "SBMU_EXTREME_OC",
+                        "severity": "normal",
+                        "group": "current"
+                    },
+                    "1": {
+                        "key": "SBMU_EXTREME_OC",
+                        "severity": "fault",
+                        "group": "current"
+                    }
+                },
+                "11": {
+                    "0": {
+                        "key": "SBMU_CONTACTOR_COIL_ABN",
+                        "severity": "normal",
+                        "group": "relay"
+                    },
+                    "1": {
+                        "key": "SBMU_CONTACTOR_COIL_ABN",
+                        "severity": "warning",
+                        "group": "relay"
+                    }
+                },
+                "12": {
+                    "0": {
+                        "key": "SBMU_V_SUM_MISMATCH",
+                        "severity": "normal",
+                        "group": "voltage"
+                    },
+                    "1": {
+                        "key": "SBMU_V_SUM_MISMATCH",
+                        "severity": "warning",
+                        "group": "voltage"
+                    }
+                },
+                "13": {
+                    "0": {
+                        "key": "SBMU_MCAN_COMM",
+                        "severity": "normal",
+                        "group": "comm"
+                    },
+                    "1": {
+                        "key": "SBMU_MCAN_COMM",
+                        "severity": "warning",
+                        "group": "comm"
+                    }
+                },
+                "14": {
+                    "0": {
+                        "key": "SBMU_CSC_POWER",
+                        "severity": "normal",
+                        "group": "aux"
+                    },
+                    "1": {
+                        "key": "SBMU_CSC_POWER",
+                        "severity": "fault",
+                        "group": "aux"
+                    }
+                },
+                "15": {
+                    "0": {
+                        "key": "SBMU_CURRENT_SENSOR_POWER",
+                        "severity": "normal",
+                        "group": "aux"
+                    },
+                    "1": {
+                        "key": "SBMU_CURRENT_SENSOR_POWER",
+                        "severity": "fault",
+                        "group": "aux"
+                    }
+                }
+            }
+        },
+        "403": {
+            "required": false,
+            "targetColumn": "Warnings without degrees 3 (bitwise) SBMU",
+            "alarmBitLength": 1,
+            "alarmMap": {
+                "0": {
+                    "0": {
+                        "key": "SBMU_TMS_COMM",
+                        "severity": "normal",
+                        "group": "tms"
+                    },
+                    "1": {
+                        "key": "SBMU_TMS_COMM",
+                        "severity": "fault",
+                        "group": "tms"
+                    }
+                },
+                "1": {
+                    "0": {
+                        "key": "SBMU_TMS_MODE_CONFLICT",
+                        "severity": "normal",
+                        "group": "tms"
+                    },
+                    "1": {
+                        "key": "SBMU_TMS_MODE_CONFLICT",
+                        "severity": "fault",
+                        "group": "tms"
+                    }
+                },
+                "2": {
+                    "0": {
+                        "key": "SBMU_FIRE_L1",
+                        "severity": "normal",
+                        "group": "fire"
+                    },
+                    "1": {
+                        "key": "SBMU_FIRE_L1",
+                        "severity": "fault",
+                        "group": "fire"
+                    }
+                },
+                "3": {
+                    "0": {
+                        "key": "SBMU_FIRE_L2",
+                        "severity": "normal",
+                        "group": "fire"
+                    },
+                    "1": {
+                        "key": "SBMU_FIRE_L2",
+                        "severity": "fault",
+                        "group": "fire"
+                    }
+                },
+                "6": {
+                    "0": {
+                        "key": "SBMU_AEROSOL_STATE",
+                        "severity": "normal",
+                        "group": "aerosol"
+                    },
+                    "1": {
+                        "key": "SBMU_AEROSOL_STATE",
+                        "severity": "warning",
+                        "group": "aerosol"
+                    }
+                },
+                "7": {
+                    "0": {
+                        "key": "SBMU_AEROSOL_CLOSE",
+                        "severity": "normal",
+                        "group": "aerosol"
+                    },
+                    "1": {
+                        "key": "SBMU_AEROSOL_CLOSE",
+                        "severity": "fault",
+                        "group": "aerosol"
+                    }
+                },
+                "8": {
+                    "0": {
+                        "key": "SBMU_AEROSOL_OPEN",
+                        "severity": "normal",
+                        "group": "aerosol"
+                    },
+                    "1": {
+                        "key": "SBMU_AEROSOL_OPEN",
+                        "severity": "fault",
+                        "group": "aerosol"
+                    }
+                },
+                "9": {
+                    "0": {
+                        "key": "SBMU_RACK_SWITCH_STATE",
+                        "severity": "normal",
+                        "group": "rack"
+                    },
+                    "1": {
+                        "key": "SBMU_RACK_SWITCH_STATE",
+                        "severity": "warning",
+                        "group": "rack"
+                    }
+                },
+                "10": {
+                    "0": {
+                        "key": "SBMU_CTRL_BOX_OT",
+                        "severity": "normal",
+                        "group": "temperature"
+                    },
+                    "1": {
+                        "key": "SBMU_CTRL_BOX_OT",
+                        "severity": "fault",
+                        "group": "temperature"
+                    }
+                },
+                "11": {
+                    "0": {
+                        "key": "SBMU_TMS_MAKE_BMS_STOP",
+                        "severity": "normal",
+                        "group": "tms"
+                    },
+                    "1": {
+                        "key": "SBMU_TMS_MAKE_BMS_STOP",
+                        "severity": "fault",
+                        "group": "tms"
+                    }
+                }
+            }
+        },
+        "410": {
+            "targetColumn": "Pre-charge relay status (open 0/close 1) SBMU",
+            "status": {
+                "0": "Open",
+                "1": "Close"
+            }
+        },
+        "411": {
+            "required": true,
+            "targetColumn": "Master status positive relay (open 0/close 1) SBMU",
+            "status": {
+                "0": "Open",
+                "1": "Close"
+            }
+        },
+        "412": {
+            "required": true,
+            "targetColumn": "Master status negative relay (open 0/close 1) SBMU",
+            "status": {
+                "0": "Open",
+                "1": "Close"
+            }
+        },
+        "414": {
+            "required": true,
+            "targetColumn": "Balance status (not run 0/run 1) SBMU",
+            "status": {
+                "0": "Not Run",
+                "1": "Run"
+            }
+        },
+        "420": {
+            "required": true,
+            "targetColumn": "Battery subsystem dc outer side voltage SBMU",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "422": {
+            "required": true,
+            "targetColumn": "Battery subsystem current charge/discharge current SBMU",
+            "offset": -2000,
+            "conversionFactor": 0.1
+        },
+        "423": {
+            "required": true,
+            "targetColumn": "Battery system current SOC SBMU",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "424": {
+            "required": true,
+            "targetColumn": "Battery system current SOH SBMU",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "425": {
+            "required": true,
+            "targetColumn": "Battery system current maximum single cell voltage SBMU",
+            "offset": 0,
+            "conversionFactor": 0.001
+        },
+        "426": {
+            "required": true,
+            "targetColumn": "Battery system current minimum single cell voltage SBMU",
+            "offset": 0,
+            "conversionFactor": 0.001
+        },
+        "427": {
+            "targetColumn": "Battery system current average cell voltage SBMU",
+            "offset": 0,
+            "conversionFactor": 0.001
+        },
+        "428": {
+            "required": true,
+            "targetColumn": "Battery system current maximum temperature SBMU",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "429": {
+            "required": true,
+            "targetColumn": "Battery system current minimum temperature SBMU",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "42A": {
+            "targetColumn": "Battery system current average temperature SBMU",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "42B": {
+            "required": true,
+            "targetColumn": "Battery system current maximum allowed charge current SBMU",
+            "offset": -2000,
+            "conversionFactor": 0.1
+        },
+        "42C": {
+            "required": true,
+            "targetColumn": "Battery system current maximum allowed discharge current SBMU",
+            "offset": -2000,
+            "conversionFactor": 0.1
+        },
+        "430": {
+            "targetColumn": "Max single cell voltage position (LB: Cell# HB: Tank#) SBMU",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "431": {
+            "targetColumn": "Min single cell voltage position (LB: Cell# HB: Tank#) SBMU",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "432": {
+            "targetColumn": "Max single cell temperature position (module number) SBMU",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "433": {
+            "targetColumn": "Min single cell temperature position (module number) SBMU",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "437": {
+            "required": false,
+            "targetColumn": "Sum of cell voltage SBMU",
+            "offset": 0,
+            "conversionFactor": 0.001
+        },
+        "448": {
+            "required": true,
+            "targetColumn": "TMS mode command by BMS SBMU",
+            "status": {
+                "0": "Power off",
+                "1": "Cooling mode",
+                "2": "Heating mode",
+                "3": "Self-circulation mode"
+            }
+        },
+        "449": {
+            "required": true,
+            "targetColumn": "TMS temperature value set by BMS SBMU",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "44A": {
+            "required": true,
+            "targetColumn": "TMS real mode SBMU",
+            "status": {
+                "0": "Power off",
+                "1": "Cooling mode",
+                "2": "Heating mode",
+                "3": "Self-circulation mode"
+            }
+        },
+        "44B": {
+            "required": true,
+            "targetColumn": "Rack inlet(TMS outlet) temperature SBMU",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "44C": {
+            "required": true,
+            "targetColumn": "Rack outlet(TMS intlet) temperature SBMU",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "44D": {
+            "required": true,
+            "targetColumn": "TMS Environment temperature SBMU",
+            "offset": -50,
+            "conversionFactor": 1
+        },
+        "44E": {
+            "required": true,
+            "targetColumn": "TMS demand power SBMU",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "44F": {
+            "required": true,
+            "targetColumn": "TMS fault code SBMU",
+            "offset": 0,
+            "conversionFactor": 1
+        },
+        "450": {
+            "required": false,
+            "targetColumn": "Door state (close 0/open 1) SBMU",
+            "status": {
+                "0": "Close",
+                "1": "Open"
+            }
+        },
+        "451": {
+            "required": true,
+            "targetColumn": "Fan state in control box (stop 0 /run 1) SBMU",
+            "status": {
+                "0": "Stop",
+                "1": "Run"
+            }
+        },
+        "454": {
+            "required": false,
+            "targetColumn": "Historical accumulated charging energy SBMU",
+            "offset": 0,
+            "conversionFactor": 0.1
+        },
+        "456": {
+            "required": false,
+            "targetColumn": "Historical accumulated discharging energy SBMU",
+            "offset": 0,
+            "conversionFactor": 0.1
+        }
+    }
+}
