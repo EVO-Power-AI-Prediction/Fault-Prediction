@@ -103,16 +103,18 @@ class MinuteAggregator:
 
         out = pd.DataFrame(rows)
 
-        alarmCols = list(schemaColumns)
+        alarmCols = [c for c in schemaColumns if c.startswith("ALARM__")]
 
-        for c in alarmCols:
-            if c not in out.columns:
-                out[c] = 0
+        missingAlarm = {c: 0 for c in alarmCols if c not in out.columns}
+        if missingAlarm:
+            out = pd.concat([out, pd.DataFrame(missingAlarm, index=out.index)], axis=1)
+        if alarmCols:
+            out.loc[:, alarmCols] = out.loc[:, alarmCols].fillna(0).astype("int64")
 
-        out.loc[:, alarmCols] = out.loc[:, alarmCols].fillna(0).astype("int64")
+        missingOther = {c: np.nan for c in schemaColumns if c not in out.columns}
+        if missingOther:
+            out = pd.concat([out, pd.DataFrame(missingOther, index=out.index)], axis=1)
 
-        baseCols = ["minuteTimestamp", "deviceId", "sourceFile"]
-        telemetryCols = [c for c in out.columns if c not in set(baseCols) | set(alarmCols)]
-        out = out[baseCols + alarmCols + telemetryCols]
+        out = out.copy()
 
         return out
