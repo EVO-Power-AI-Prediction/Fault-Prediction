@@ -28,10 +28,13 @@ class MinuteSummaryService:
         self.alarmDecoder = AlarmDecoder(config)
 
     def buildMinuteSummaryFromFolder(
-        self, folderPath: Path, outputParquetPath: Path | None = None
+        self,
+        folderPath: Path,
+        outputParquetPath: Path | None = None,
+        targetFiles: list[Path] | None = None,
     ) -> pd.DataFrame:
         folderPath = Path(folderPath)
-        files = sorted(folderPath.glob("*.csv"))
+        files = sorted(targetFiles) if targetFiles is not None else sorted(folderPath.glob("*.csv"))
         if not files:
             raise ValueError(f"No CSV files found under: {folderPath}")
 
