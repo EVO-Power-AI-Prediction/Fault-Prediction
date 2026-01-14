@@ -25,6 +25,9 @@ class RackFeatureBuilder:
             if c not in df.columns:
                 raise ValueError(f"minuteDf missing column: {c}")
 
+        self.logger.info(f"Total columns: {len(df.columns)}")
+        self.logger.info(f"Sample columns: {df.columns[:10].tolist()}")
+
         sbmuCols: List[Tuple[int, str]] = []
         mbmuCols: List[str] = []
         alarmCols: List[str] = []
@@ -48,6 +51,15 @@ class RackFeatureBuilder:
                 continue
 
             mbmuCols.append(c)
+
+        self.logger.info(f"SBMU columns found: {len(sbmuCols)}")
+        self.logger.info(f"MBMU columns found: {len(mbmuCols)}")
+        self.logger.info(f"ALARM columns found: {len(alarmCols)}")
+        
+        if sbmuCols:
+            self.logger.info(f"SBMU sample: {sbmuCols[:3]}")
+            rackIds = sorted(set(idx for idx, _ in sbmuCols))
+            self.logger.info(f"RackIds detected: {rackIds}")
 
         if not sbmuCols:
             self.logger.warn("No SBMU columns matched. Rack-long will be empty.")

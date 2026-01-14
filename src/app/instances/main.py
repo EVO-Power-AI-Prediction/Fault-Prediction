@@ -42,6 +42,12 @@ def parseArgs() -> argparse.Namespace:
         choices=["any"],
         help="Label mode. any = label=1 if any selected alarm present within horizon",
     )
+    p.add_argument(
+        "--batch_size",
+        default=2000,
+        type=int,
+        help="Flush parquet part every N rows (memory-safe).",
+    )
     return p.parse_args()
 
 
@@ -61,7 +67,10 @@ def main() -> None:
         hStr, lStr = chunk.split(":")
         windows.append((int(hStr), int(lStr)))
 
+    # Read parquet with memory efficiency
+    logger.info(f"Loading parquet file: {minutePath}")
     df = pd.read_parquet(minutePath)
+    logger.info(f"Loaded {len(df)} rows with {len(df.columns)} columns")
 
     service = InstanceTableService(logger=logger)
     outputs = service.buildFromMinuteDf(
@@ -71,11 +80,15 @@ def main() -> None:
         labelPresentColRegex=args.label_regex,
         labelMode=args.label_mode,
         outdir=outdir,
+        batchSize=args.batch_size,
     )
 
     logger.info("✅ Instance tables generated:")
     for w, path in outputs.items():
         logger.info(f"  - {w}: {path}")
+    
+    # Cleanup memory
+    del df
 
 
 if __name__ == "__main__":
